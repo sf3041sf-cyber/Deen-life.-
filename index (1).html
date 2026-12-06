@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="description" content="কুরআনের ৪০টি রব্বানা দোয়ার সাপ্তাহিক আমল চেকলিস্ট।" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>৪০টি রব্বানা দোয়া — সাপ্তাহিক আমল চেকলিস্ট</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #064e3b;
+      --emerald-mid: #047857;
+      --gold-accent: #c59b27;
+      --ivory-bg: #faf7f0;
+      --card-bg: #ffffff;
+    }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background-color: var(--ivory-bg);
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .islamic-pattern {
+      background-color: #053b2c;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23d4af37' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M30 0l8.787 21.213L60 30l-21.213 8.787L30 60l-8.787-21.213L0 30l21.213-8.787z'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .dua-struck {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: #059669;
+    }
+    .dua-struck-arabic {
+      text-decoration: line-through;
+      text-decoration-thickness: 2.5px;
+      text-decoration-color: #059669;
+    }
+    .card-transition {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease-out forwards;
+    }
+    /* Custom scrollbar for day tabs on small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- PWA install button: shown only when installation is available -->
+  <button id="install-app-btn" type="button" hidden
+    class="fixed bottom-4 right-4 z-[60] items-center gap-2 rounded-full bg-amber-500 px-4 py-3 text-sm font-bold text-emerald-950 shadow-xl border border-amber-200"
+    style="display:none">
+    <span aria-hidden="true">⬇</span><span>অ্যাপ ইনস্টল করুন</span>
+  </button>
+
+  <!-- Hero Header -->
+  <header class="islamic-pattern text-white shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/30 pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>সাপ্তাহিক কুরআনিক দোয়া ট্র্যাকার (৭ দিন • ৪০টি আয়াত)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white">
+            কুরআনের ৪০টি <span class="text-amber-300">রব্বানা</span> দোয়া
+          </h1>
+          <p class="mt-1.5 text-emerald-100/90 text-sm sm:text-base max-w-xl">
+            প্রতিদিনের দোয়াগুলো পাঠ শেষে পাশে থাকা টিক চিহ্নে ক্লিক করুন। টিক দেওয়ার সাথে সাথে সম্পূর্ণ আয়াতটি কেটে যাবে এবং দিনের সব দোয়া শেষে পাবেন একটি অনুপ্রেরণামূলক বার্তা।
+          </p>
+        </div>
+
+        <!-- Weekly Progress Summary Card -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 min-w-[240px] shadow-inner">
+          <div class="flex items-center justify-between text-xs text-emerald-100 mb-1.5">
+            <span>সাপ্তাহিক অগ্রগতি</span>
+            <span id="weekly-percent" class="font-semibold text-amber-300">০%</span>
+          </div>
+          <div class="flex items-baseline gap-1.5 mb-2.5">
+            <span id="weekly-count" class="text-2xl sm:text-3xl font-bold text-white">০</span>
+            <span class="text-sm text-emerald-200">/ ৪০টি সম্পন্ন</span>
+          </div>
+          <div class="w-full h-2.5 bg-black/30 rounded-full overflow-hidden">
+            <div id="weekly-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs text-emerald-100/80">
+            <span id="days-completed-text">০ / ৭ দিন পূর্ণ</span>
+            <button id="btn-reset-week" type="button" class="inline-flex items-center gap-1 text-amber-200 hover:text-amber-100 underline underline-offset-2 cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+              সপ্তাহ রিসেট
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation & Controls -->
+  <div class="sticky top-0 z-30 bg-[#faf7f0]/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <!-- Day Tabs -->
+      <div id="day-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Toolbar -->
+      <div class="mt-2.5 pt-2.5 border-t border-stone-200/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="toggle-pronunciation" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-medium transition cursor-pointer">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-700"></i>
+            <span>উচ্চারণ: <strong id="pronunciation-state" class="text-emerald-800">চালু</strong></span>
+          </button>
+          <button id="toggle-font-size" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 font-medium transition cursor-pointer">
+            <i data-lucide="type" class="w-3.5 h-3.5 text-emerald-700"></i>
+            <span>আরবি ফন্ট: <strong id="font-size-state" class="text-emerald-800">মাঝারি</strong></span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-day" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 font-medium transition cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>এই দিন রিসেট</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="content-area" class="space-y-8">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white/60 py-5 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <span>পবিত্র কুরআনের ৪০টি রব্বানা দোয়া • ১ সপ্তাহের নিয়মিত আমল</span>
+      <span>আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে ব্রাউজারে সংরক্ষিত থাকে</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-emerald-900 text-white px-4 py-2.5 rounded-full shadow-lg border border-amber-400/30 flex items-center gap-2 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300"></i>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- Daily Inspiration Modal -->
+  <div id="inspiration-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-amber-200 animate-pop">
+      <div class="islamic-pattern px-6 py-6 text-center text-white relative">
+        <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="award" class="w-8 h-8 text-amber-300"></i>
+        </div>
+        <p id="modal-day-badge" class="text-xs uppercase tracking-wider text-amber-200 font-semibold"></p>
+        <h2 id="modal-title" class="text-xl sm:text-2xl font-bold mt-1">আলহামদুলিল্লাহ! আজকের আমল সম্পন্ন</h2>
+      </div>
+      <div class="p-6 text-center">
+        <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-5 mb-5">
+          <i data-lucide="quote" class="w-5 h-5 text-emerald-600 mx-auto mb-2 opacity-70"></i>
+          <p id="modal-quote" class="text-stone-800 text-base sm:text-lg leading-relaxed font-medium"></p>
+          <p id="modal-quote-ref" class="text-xs text-emerald-700 font-semibold mt-2.5"></p>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <button id="modal-next-day-btn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-sm transition shadow-sm cursor-pointer">
+            পরবর্তী দিনে যান
+          </button>
+          <button id="modal-close-btn" type="button" class="px-5 py-2.5 rounded-xl border border-stone-300 hover:bg-stone-100 text-stone-700 font-semibold text-sm transition cursor-pointer">
+            বন্ধ করুন
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (for resets) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-stone-200 animate-pop">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-stone-900">নিশ্চিত করুন</h3>
+      </div>
+      <p id="confirm-desc" class="text-sm text-stone-600 mb-5"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-stone-300 hover:bg-stone-50 text-stone-700 text-sm font-medium cursor-pointer">
+          বাতিল
+        </button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold cursor-pointer">
+          হ্যাঁ, রিসেট করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        day: 1,
+        name: "১ম দিন",
+        weekday: "শনিবার",
+        theme: "কবুলিয়াত ও উভয় জগতের কল্যাণ",
+        quote: "নিশ্চয়ই আল্লাহ তাঁর বান্দার আন্তরিক দোয়া শোনেন। আজকের প্রতিটি 'রব্বানা' আপনার হৃদয়কে প্রশান্তি ও বরকতে ভরিয়ে দিক।",
+        quoteRef: "১ম দিনের অনুপ্রেরণা • সূরা বাকারা ২:১৮৬ এর আলোকে"
+      },
+      {
+        day: 2,
+        name: "২য় দিন",
+        weekday: "রবিবার",
+        theme: "ক্ষমা, ধৈর্য ও হেদায়েতের দৃঢ়তা",
+        quote: "অন্তরের দৃঢ়তা ও সঠিক পথের ওপর অবিচল থাকাই মুমিনের সবচেয়ে বড় সম্পদ। ধৈর্য ধরুন, আল্লাহর সাহায্য অতি নিকটে।",
+        quoteRef: "২য় দিনের অনুপ্রেরণা • সূরা আলে-ইমরান ৩:৮ এর আলোকে"
+      },
+      {
+        day: 3,
+        name: "৩য় দিন",
+        weekday: "সোমবার",
+        theme: "ঈমানের সাক্ষ্য ও গুনাহ মাফের প্রার্থনা",
+        quote: "ভুল-ত্রুটি মানুষের স্বভাব, কিন্তু রবের দরবারে ফিরে আসা ও ক্ষমা চাওয়াই প্রকৃত সফলতা। আজকের আমল আপনার আমলনামাকে আলোকিত করুক।",
+        quoteRef: "৩য় দিনের অনুপ্রেরণা • সূরা আলে-ইমরান ৩:১৯৩ এর আলোকে"
+      },
+      {
+        day: 4,
+        name: "৪র্থ দিন",
+        weekday: "মঙ্গলবার",
+        theme: "আত্মশুদ্ধি, ন্যায়বিচার ও সুরক্ষা",
+        quote: "যে ব্যক্তি নিজের দুর্বলতা স্বীকার করে রবের কাছে আশ্রয় চায়, আল্লাহ তাকে কখনোই নিরাশ করেন না। প্রতিটি তওবা নতুন শুরুর দরজা খোলে।",
+        quoteRef: "৪র্থ দিনের অনুপ্রেরণা • সূরা আরাফ ৭:২৩ এর আলোকে"
+      },
+      {
+        day: 5,
+        name: "৫ম দিন",
+        weekday: "বুধবার",
+        theme: "নামাজ, পিতা-মাতা ও রহমতের দোয়া",
+        quote: "নিজের পাশাপাশি পিতা-মাতা ও সন্তানদের জন্য দোয়া করা হৃদয়ের উদারতা বাড়ায়। আল্লাহ আপনার পরিবারে শান্তি ও কল্যাণ দান করুন।",
+        quoteRef: "৫ম দিনের অনুপ্রেরণা • সূরা ইবরাহীম ১৪:৪১ এর আলোকে"
+      },
+      {
+        day: 6,
+        name: "৬ষ্ঠ দিন",
+        weekday: "বৃহস্পতিবার",
+        theme: "পরিবারের প্রশান্তি ও জান্নাতের আশা",
+        quote: "সৎ ও নেককার পরিবার দুনিয়ার বুকে এক টুকরো জান্নাত। আল্লাহর রহমত আমাদের ক্ষুদ্র প্রচেষ্টাকেও বিশাল প্রতিদানে রূপান্তর করে।",
+        quoteRef: "৬ষ্ঠ দিনের অনুপ্রেরণা • সূরা ফুরকান ২৫:৭৪ এর আলোকে"
+      },
+      {
+        day: 7,
+        name: "৭ম দিন",
+        weekday: "শুক্রবার",
+        theme: "তাওয়াক্কুল ও পূর্ণ নূরের প্রার্থনা",
+        quote: "সুবহানাল্লাহ! আপনি পুরো সপ্তাহের ৪০টি রব্বানা দোয়া সম্পন্ন করেছেন। আল্লাহর ওপর পূর্ণ ভরসা রাখুন—তিনিই আপনার সকল কাজের জন্য যথেষ্ট।",
+        quoteRef: "৭ম দিন ও সপ্তাহ সমাপনী অনুপ্রেরণা • সূরা আত-তাহরীম ৬৬:৮"
+      }
+    ];
+
+    const DUAS = [
+      // Day 1 (1-6)
+      { id: 1, day: 1, surah: "সূরা আল-বাকারা • ২:১২৭", arabic: "رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ", pronunciation: "রব্বানা তাক্বাব্বাল মিন্না, ইন্নাকা আন্তাস সামী‘উল ‘আলীম।", meaning: "হে আমাদের প্রতিপালক! আমাদের পক্ষ থেকে কবুল করুন। নিশ্চয়ই আপনি সর্বশ্রোতা, সর্বজ্ঞ।" },
+      { id: 2, day: 1, surah: "সূরা আল-বাকারা • ২:১২৮", arabic: "رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنتَ التَّوَّابُ الرَّحِيمُ", pronunciation: "রব্বানা ওয়াজ‘আলনা মুসলিমাইনি লাকা ওয়া মিন যুররিইয়্যাতিনা উম্মাতাম মুসলিমাতাল লাকা ওয়া আরিনা মানাসিকানা ওয়া তুব ‘আলাইনা, ইন্নাকা আন্তাত তাওয়্যাাবুর রাহীম।", meaning: "হে আমাদের প্রতিপালক! আমাদের উভয়কে আপনার অনুগত করুন, আমাদের বংশধর থেকেও আপনার অনুগত একটি জাতি সৃষ্টি করুন, আমাদের ইবাদতের রীতিনীতি দেখিয়ে দিন এবং আমাদের তওবা কবুল করুন। নিশ্চয়ই আপনি তওবা কবুলকারী, পরম দয়ালু।" },
+      { id: 3, day: 1, surah: "সূরা আল-বাকারা • ২:২০১", arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", pronunciation: "রব্বানা আতিনা ফিদ্দুনিয়া হাসানাতাঁও ওয়া ফিল আখিরাতি হাসানাতাঁও ওয়া ক্বিনা ‘আযাবান নার।", meaning: "হে আমাদের প্রতিপালক! আমাদেরকে দুনিয়াতে কল্যাণ দান করুন এবং আখিরাতেও কল্যাণ দান করুন এবং আমাদেরকে জাহান্নামের আযাব থেকে রক্ষা করুন।" },
+      { id: 4, day: 1, surah: "সূরা আল-বাকারা • ২:২৫০", arabic: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", pronunciation: "রব্বানা আফরিগ ‘আলাইনা সাবরাঁও ওয়া ছাব্বিত আক্বদামানা ওয়ানসুরনা ‘আলাল ক্বাওমিল কাফিরীন।", meaning: "হে আমাদের প্রতিপালক! আমাদের ওপর ধৈর্য ঢেলে দিন, আমাদের পা দৃঢ় রাখুন এবং অবিশ্বাসী সম্প্রদায়ের বিরুদ্ধে আমাদেরকে সাহায্য করুন।" },
+      { id: 5, day: 1, surah: "সূরা আল-বাকারা • ২:২৮৬", arabic: "رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا", pronunciation: "রব্বানা লা তুআখিযনা ইন নাসীনা আও আখতা’না।", meaning: "হে আমাদের প্রতিপালক! আমরা যদি ভুলে যাই কিংবা ভুল করি, তবে আমাদেরকে অপরাধী করবেন না।" },
+      { id: 6, day: 1, surah: "সূরা আল-বাকারা • ২:২৮৬", arabic: "رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا", pronunciation: "রব্বানা ওয়া লা তাহমিল ‘আলাইনা ইসরান কামা হামালতাহু ‘আলাল্লাযীনা মিন ক্বাবলিনা।", meaning: "হে আমাদের প্রতিপালক! আমাদের ওপর এমন গুরুভার অর্পণ করবেন না, যেমন আমাদের পূর্ববর্তীদের ওপর অর্পণ করেছিলেন।" },
+
+      // Day 2 (7-12)
+      { id: 7, day: 2, surah: "সূরা আল-বাকারা • ২:২৮৬", arabic: "رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", pronunciation: "রব্বানা ওয়া লা তুহাম্মিলনা মা লা ত্বাক্বাতা লানা বিহী, ওয়া‘ফু ‘আন্না ওয়াগফির লানা ওয়ারহামনা, আন্তা মাওলানা ফানসুরনা ‘আলাল ক্বাওমিল কাফিরীন।", meaning: "হে আমাদের প্রতিপালক! আমাদের ওপর এমন বোঝা চাপাবেন না যা বহন করার শক্তি আমাদের নেই। আমাদের পাপ মোচন করুন, আমাদের ক্ষমা করুন এবং আমাদের প্রতি দয়া করুন। আপনিই আমাদের অভিভাবক; সুতরাং কাফির সম্প্রদায়ের বিরুদ্ধে আমাদেরকে সাহায্য করুন।" },
+      { id: 8, day: 2, surah: "সূরা আলে-ইমরান • ৩:৮", arabic: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ", pronunciation: "রব্বানা লা তুযিগ ক্বুলূবানা বা‘দা ইয হাদাইতানা ওয়া হাব লানা মিল্লাদুনকা রাহমাহ, ইন্নাকা আন্তাল ওয়াহহাব।", meaning: "হে আমাদের প্রতিপালক! সরল পথ প্রদর্শনের পর আমাদের অন্তরকে বক্র করবেন না এবং আপনার নিকট থেকে আমাদেরকে রহমত দান করুন। নিশ্চয়ই আপনি মহান দাতা।" },
+      { id: 9, day: 2, surah: "সূরা আলে-ইমরান • ৩:৯", arabic: "رَبَّنَا إِنَّكَ جَامِعُ النَّاسِ لِيَوْمٍ لَّا رَيْبَ فِيهِ ۚ إِنَّ اللَّهَ لَا يُخْلِفُ الْمِيعَادَ", pronunciation: "রব্বানা ইন্নাকা জামি‘উন নাসি লিইয়াওমিল লা রাইবা ফীহ, ইন্নাল্লাহা লা ইউখলিফুল মী‘আদ।", meaning: "হে আমাদের প্রতিপালক! আপনি মানুষকে এমন একদিন অবশ্যই একত্রিত করবেন, যাতে কোনো সন্দেহ নেই। নিশ্চয়ই আল্লাহ তাঁর ওয়াদার ব্যতিক্রম করেন না।" },
+      { id: 10, day: 2, surah: "সূরা আলে-ইমরান • ৩:১৬", arabic: "رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ", pronunciation: "রব্বানা ইন্নানা আমান্না ফাগফির লানা যুনূবানা ওয়া ক্বিনা ‘আযাবান নার।", meaning: "হে আমাদের প্রতিপালক! নিশ্চয়ই আমরা ঈমান এনেছি, অতএব আমাদের গুনাহসমূহ ক্ষমা করুন এবং আমাদেরকে জাহান্নামের আযাব থেকে রক্ষা করুন।" },
+      { id: 11, day: 2, surah: "সূরা আলে-ইমরান • ৩:৫৩", arabic: "رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ", pronunciation: "রব্বানা আমান্না বিমা আনযালতা ওয়াত্তাবা‘নার রাসূলা ফাকতুবনা মা‘আশ শাহিদীন।", meaning: "হে আমাদের প্রতিপালক! আপনি যা নাযিল করেছেন আমরা তাতে ঈমান এনেছি এবং রাসূলের অনুসরণ করেছি। অতএব আমাদেরকে সত্যের সাক্ষ্যদানকারীদের তালিকাভুক্ত করুন।" },
+      { id: 12, day: 2, surah: "সূরা আলে-ইমরান • ৩:১৪৭", arabic: "رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", pronunciation: "রব্বানাগফির লানা যুনূবানা ওয়া ইসরাফানা ফী আমরিনা ওয়া ছাব্বিত আক্বদামানা ওয়ানসুরনা ‘আলাল ক্বাওমিল কাফিরীন।", meaning: "হে আমাদের প্রতিপালক! আমাদের গুনাহসমূহ এবং আমাদের কাজে যে সীমালঙ্ঘন হয়েছে তা ক্ষমা করুন, আমাদের পা দৃঢ় রাখুন এবং কাফিরদের বিরুদ্ধে আমাদেরকে সাহায্য করুন।" },
+
+      // Day 3 (13-18)
+      { id: 13, day: 3, surah: "সূরা আলে-ইমরান • ৩:১৯১", arabic: "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ", pronunciation: "রব্বানা মা খালাক্বতা হাযা বাতিলান সুবহানাকা ফাক্বিনা ‘আযাবান নার।", meaning: "হে আমাদের প্রতিপালক! এসব আপনি অনর্থক সৃষ্টি করেননি। আপনি পবিত্র, অতএব আমাদেরকে জাহান্নামের শাস্তি থেকে রক্ষা করুন।" },
+      { id: 14, day: 3, surah: "সূরা আলে-ইমরান • ৩:১৯২", arabic: "رَبَّنَا إِنَّكَ مَن تُدْخِلِ النَّارَ فَقَدْ أَخْزَيْتَهُ ۖ وَمَا لِلظَّالِمِينَ مِنْ أَنصَارٍ", pronunciation: "রব্বানা ইন্নাকা মান তুদখিলিন নারা ফাক্বাদ আখযাইতাহ, ওয়া মা লিযযালিমীনা মিন আনসার।", meaning: "হে আমাদের প্রতিপালক! আপনি যাকে জাহান্নামে নিক্ষেপ করবেন তাকে তো অপমানিত করলেন; আর যালিমদের জন্য কোনো সাহায্যকারী নেই।" },
+      { id: 15, day: 3, surah: "সূরা আলে-ইমরান • ৩:১৯৩", arabic: "رَّبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِي لِلْإِيمَانِ أَنْ آمِنُوا بِرَبِّكُمْ فَآمَنَّا", pronunciation: "রব্বানা ইন্নানা সামি‘না মুনাদিয়াইঁ ইউনাদী লিল-ঈমানি আন আমিনূ বিরব্বিকুম ফা-আমান্না।", meaning: "হে আমাদের প্রতিপালক! আমরা এক আহ্বানকারীকে ঈমানের দিকে আহ্বান করতে শুনেছি যে, ‘তোমাদের প্রতিপালকের প্রতি ঈমান আনো’; তাই আমরা ঈমান এনেছি।" },
+      { id: 16, day: 3, surah: "সূরা আলে-ইমরান • ৩:১৯৩", arabic: "رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ", pronunciation: "রব্বানা ফাগফির লানা যুনূবানা ওয়া কাফফির ‘আন্না সাইয়্যিআতিনা ওয়া তাওয়াফফানা মা‘আল আবরার।", meaning: "হে আমাদের প্রতিপালক! অতএব আমাদের সকল গুনাহ ক্ষমা করুন, আমাদের দোষত্রুটি দূর করে দিন এবং নেককারদের সাথে আমাদের মৃত্যু দান করুন।" },
+      { id: 17, day: 3, surah: "সূরা আলে-ইমরান • ৩:১৯৪", arabic: "رَبَّنَا وَآتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ ۗ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ", pronunciation: "রব্বানা ওয়া আতিনা মা ওয়া‘আদতানা ‘আলা রুসুলিকা ওয়া লা তুখযিনা ইয়াওমাল ক্বিয়ামাহ, ইন্নাকা লা তুখলিফুল মী‘আদ।", meaning: "হে আমাদের প্রতিপালক! আপনার রাসূলগণের মাধ্যমে আমাদেরকে যা ওয়াদা করেছেন তা দান করুন এবং কিয়ামতের দিন আমাদেরকে লাঞ্ছিত করবেন না। নিশ্চয়ই আপনি ওয়াদার খেলাফ করেন না।" },
+      { id: 18, day: 3, surah: "সূরা আল-মায়েদা • ৫:৮৩", arabic: "رَبَّنَا آمَنَّا فَاكْتُبْنَا مَعَ الشَّاهِدِينَ", pronunciation: "রব্বানা আমান্না ফাকতুবনা মা‘আশ শাহিদীন।", meaning: "হে আমাদের প্রতিপালক! আমরা ঈমান এনেছি। অতএব আমাদেরকে সত্যের সাক্ষ্যদানকারীদের অন্তর্ভুক্ত করে নিন।" },
+
+      // Day 4 (19-24)
+      { id: 19, day: 4, surah: "সূরা আল-মায়েদা • ৫:১১৪", arabic: "رَبَّنَا أَنزِلْ عَلَيْنَا مَائِدَةً مِّنَ السَّمَاءِ تَكُونُ لَنَا عِيدًا لِّأَوَّلِنَا وَآخِرِنَا وَآيَةً مِّنكَ ۖ وَارْزُقْنَا وَأَنتَ خَيْرُ الرَّازِقِينَ", pronunciation: "রব্বানা আনযিল ‘আলাইনা মা-ইদাতাম মিনাস সামা-ই তাকূনু লানা ‘ঈদাল লি-আওয়্যালিনা ওয়া আখিরিনা ওয়া আয়াতাম মিনকা ওয়ারযুক্বনা ওয়া আন্তা খাইরুর রাযিক্বীন।", meaning: "হে আমাদের প্রতিপালক! আকাশ থেকে আমাদের ওপর খাদ্যভর্তি খাঞ্চা অবতীর্ণ করুন, যা আমাদের পূর্ববর্তী ও পরবর্তী সবার জন্য আনন্দোৎসব এবং আপনার পক্ষ থেকে নিদর্শন হবে। আমাদের রিযিক দান করুন, আপনিই শ্রেষ্ঠ রিযিকদাতা।" },
+      { id: 20, day: 4, surah: "সূরা আল-আ‘রাফ • ৭:২৩", arabic: "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", pronunciation: "রব্বানা যালামনা আনফুসানা ওয়া ইল্লাম তাগফির লানা ওয়া তারহামনা লানাকূনান্না মিনাল খাসিরীন।", meaning: "হে আমাদের প্রতিপালক! আমরা নিজেদের ওপর যুলুম করেছি। যদি আপনি আমাদের ক্ষমা না করেন এবং আমাদের প্রতি দয়া না করেন, তবে আমরা অবশ্যই ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।" },
+      { id: 21, day: 4, surah: "সূরা আল-আ‘রাফ • ৭:৪৭", arabic: "رَبَّنَا لَا تَجْعَلْنَا مَعَ الْقَوْمِ الظَّالِمِينَ", pronunciation: "রব্বানা লা তাজ‘আলনা মা‘আল ক্বাওমিয যালিমীন।", meaning: "হে আমাদের প্রতিপালক! আমাদেরকে যালিম সম্প্রদায়ের সঙ্গী করবেন না।" },
+      { id: 22, day: 4, surah: "সূরা আল-আ‘রাফ • ৭:৮৯", arabic: "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ", pronunciation: "রব্বানাফতাহ বাইনানা ওয়া বাইনা ক্বাওমিনা বিলহাক্কি ওয়া আন্তা খাইরুল ফাতিহীন।", meaning: "হে আমাদের প্রতিপালক! আমাদের ও আমাদের সম্প্রদায়ের মধ্যে ন্যায়সঙ্গত ফয়সালা করে দিন। আপনিই শ্রেষ্ঠ ফয়সালাকারী।" },
+      { id: 23, day: 4, surah: "সূরা আল-আ‘রাফ • ৭:১২৬", arabic: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ", pronunciation: "রব্বানা আফরিগ ‘আলাইনা সাবরাঁও ওয়া তাওয়াফফানা মুসলিমীন।", meaning: "হে আমাদের প্রতিপালক! আমাদের ওপর ধৈর্য ঢেলে দিন এবং আমাদেরকে মুসলিম (আপনার অনুগত) হিসেবে মৃত্যু দান করুন।" },
+      { id: 24, day: 4, surah: "সূরা ইউনুস • ১০:৮৫-৮৬", arabic: "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ", pronunciation: "রব্বানা লা তাজ‘আলনা ফিতনাতাল লিল-ক্বাওমিয যালিমীন, ওয়া নাজ্জিনা বিরাহমাতিকা মিনাল ক্বাওমিল কাফিরীন।", meaning: "হে আমাদের প্রতিপালক! আমাদেরকে যালিম সম্প্রদায়ের পরীক্ষার পাত্র বানাবেন না এবং আপনার রহমতে আমাদেরকে কাফির সম্প্রদায়ের কবল থেকে উদ্ধার করুন।" },
+
+      // Day 5 (25-30)
+      { id: 25, day: 5, surah: "সূরা ইবরাহীম • ১৪:৩৮", arabic: "رَبَّنَا إِنَّكَ تَعْلَمُ مَا نُخْفِي وَمَا نُعْلِنُ ۗ وَمَا يَخْفَىٰ عَلَى اللَّهِ مِن شَيْءٍ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ", pronunciation: "রব্বানা ইন্নাকা তা‘লামু মা নুখফী ওয়া মা নু‘লিন, ওয়া মা ইয়াখফা ‘আলাল্লাহি মিন শাই-ইন ফিল আরদি ওয়া লা ফিস সামা-ই।", meaning: "হে আমাদের প্রতিপালক! নিশ্চয়ই আপনি জানেন আমরা যা গোপন করি এবং যা প্রকাশ করি। আর পৃথিবীতে ও আকাশে কোনো কিছুই আল্লাহর কাছে গোপন নয়।" },
+      { id: 26, day: 5, surah: "সূরা ইবরাহীম • ১৪:৪০", arabic: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", pronunciation: "রব্বিজ‘আলনী মুক্বীমাস সালাতি ওয়া মিন যুররিইয়্যাতী, রব্বানা ওয়া তাক্বাব্বাল দু‘আ।", meaning: "হে আমার প্রতিপালক! আমাকে এবং আমার বংশধরদের মধ্য থেকেও নামাজ প্রতিষ্ঠাকারী বানান। হে আমাদের প্রতিপালক! আমার দোয়া কবুল করুন।" },
+      { id: 27, day: 5, surah: "সূরা ইবরাহীম • ১৪:৪১", arabic: "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", pronunciation: "রব্বানাগফির লী ওয়া লিওয়ালিদাইয়্যা ওয়া লিলমু’মিনীনা ইয়াওমা ইয়াকূমুল হিসাব।", meaning: "হে আমাদের প্রতিপালক! যেদিন হিসাব কায়েম হবে, সেদিন আমাকে, আমার পিতা-মাতাকে এবং সকল মুমিনকে ক্ষমা করুন।" },
+      { id: 28, day: 5, surah: "সূরা আল-কাহফ • ১৮:১০", arabic: "رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا", pronunciation: "রব্বানা আতিনা মিল্লাদুনকা রাহমাতাঁও ওয়া হাইয়্যি’ লানা মিন আমরিনা রাশাদা।", meaning: "হে আমাদের প্রতিপালক! আমাদেরকে আপনার নিকট থেকে রহমত দান করুন এবং আমাদের জন্য আমাদের কাজ সঠিকভাবে পরিচালনার ব্যবস্থা করে দিন।" },
+      { id: 29, day: 5, surah: "সূরা ত্বা-হা • ২০:৪৫", arabic: "رَبَّنَا إِنَّنَا نَخَافُ أَن يَفْرُطَ عَلَيْنَا أَوْ أَن يَطْغَىٰ", pronunciation: "রব্বানা ইন্নানা নাখাফু আইঁ ইয়াফরুতা ‘আলাইনা আও আইঁ ইয়াত্বগা।", meaning: "হে আমাদের প্রতিপালক! আমরা আশঙ্কা করি যে, সে আমাদের প্রতি বাড়াবাড়ি করবে কিংবা সীমালঙ্ঘন করে বসবে।" },
+      { id: 30, day: 5, surah: "সূরা আল-মুমিনূন • ২৩:১০৯", arabic: "رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ", pronunciation: "রব্বানা আমান্না ফাগফির লানা ওয়ারহামনা ওয়া আন্তা খাইরুর রাহিমীন।", meaning: "হে আমাদের প্রতিপালক! আমরা ঈমান এনেছি। অতএব আমাদেরকে ক্ষমা করুন এবং আমাদের প্রতি দয়া করুন; আপনিই দয়ালুদের মধ্যে শ্রেষ্ঠ দয়ালু।" },
+
+      // Day 6 (31-35)
+      { id: 31, day: 6, surah: "সূরা আল-ফুরকান • ২৫:৬৫", arabic: "رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا", pronunciation: "রব্বানাসরিফ ‘আন্না ‘আযাবা জাহান্নামা ইন্না ‘আযাবাহা কানা গারামা।", meaning: "হে আমাদের প্রতিপালক! আমাদের থেকে জাহান্নামের শাস্তি হটিয়ে দিন; নিশ্চয়ই এর শাস্তি নিশ্চিত বিনাশকারী।" },
+      { id: 32, day: 6, surah: "সূরা আল-ফুরকান • ২৫:৭৪", arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", pronunciation: "রব্বানা হাব লানা মিন আযওয়াজিনা ওয়া যুররিইয়্যাতিনা ক্বুররাতা আ‘ইউনিঁও ওয়াজ‘আলনা লিলমুত্তাক্বীনা ইমামা।", meaning: "হে আমাদের প্রতিপালক! আমাদের জীবনসঙ্গী ও সন্তান-সন্ততিদের পক্ষ থেকে আমাদের জন্য চোখের শীতলতা দান করুন এবং আমাদেরকে মুত্তাকীদের জন্য আদর্শ করুন।" },
+      { id: 33, day: 6, surah: "সূরা ফাতির • ৩৫:৩৪", arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنَّا الْحَزَنَ ۖ إِنَّ رَبَّنَا لَغَفُورٌ شَكُورٌ", pronunciation: "আলহামদু লিল্লাহিল্লাযী আযহাবা ‘আন্নাল হাযান, ইন্না রব্বানা লাগাফূরুন শাকূর।", meaning: "সমস্ত প্রশংসা আল্লাহর, যিনি আমাদের থেকে সকল দুঃখ-দুর্দশা দূর করে দিয়েছেন। নিশ্চয়ই আমাদের প্রতিপালক অতি ক্ষমাশীল, গুণগ্রাহী।" },
+      { id: 34, day: 6, surah: "সূরা গাফির • ৪০:৭", arabic: "رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَّحْمَةً وَعِلْمًا فَاغْفِرْ لِلَّذِينَ تَابُوا وَاتَّبَعُوا سَبِيلَكَ وَقِهِمْ عَذَابَ الْجَحِيمِ", pronunciation: "রব্বানা ওয়াসি‘তা কুল্লা শাই-ইর রাহমাতাঁও ওয়া ‘ইলমান ফাগফির লিল্লাযীনা তাবূ ওয়াত্তাবা‘ঊ সাবীলাকা ওয়া ক্বিহিম ‘আযাবাল জাহীম।", meaning: "হে আমাদের প্রতিপালক! আপনার রহমত ও জ্ঞান সবকিছুতে পরিব্যাপ্ত। অতএব যারা তওবা করে এবং আপনার পথ অনুসরণ করে, তাদেরকে ক্ষমা করুন এবং জাহান্নামের শাস্তি থেকে রক্ষা করুন।" },
+      { id: 35, day: 6, surah: "সূরা গাফির • ৪০:৮-৯", arabic: "رَبَّنَا وَأَدْخِلْهُمْ جَنَّاتِ عَدْنٍ الَّتِي وَعَدتَّهُمْ وَمَن صَلَحَ مِنْ آبَائِهِمْ وَأَزْوَاجِهِمْ وَذُرِّيَّاتِهِمْ ۚ إِنَّكَ أَنتَ الْعَزِيزُ الْحَكِيمُ وَقِهِمُ السَّيِّئَاتِ", pronunciation: "রব্বানা ওয়া আদখিলহুম জান্নাতি ‘আদনিনিল্লাতী ওয়া‘আদতাহুম ওয়া মান সালাহা মিন আবা-ইহিম ওয়া আযওয়াজিহিম ওয়া যুররিইয়্যাতিহিম, ইন্নাকা আন্তাল ‘আযীযুল হাকীম, ওয়া ক্বিহিমুস সাইয়্যিআত।", meaning: "হে আমাদের প্রতিপালক! তাদেরকে চিরস্থায়ী জান্নাতে প্রবেশ করান যার ওয়াদা আপনি তাদেরকে দিয়েছেন এবং তাদের পিতা-মাতা, স্ত্রী ও সন্তানদের মধ্যে যারা সৎকর্ম করেছে তাদেরকেও। নিশ্চয়ই আপনি পরাক্রমশালী, প্রজ্ঞাময়। আর তাদেরকে সকল অমঙ্গল থেকে রক্ষা করুন।" },
+
+      // Day 7 (36-40)
+      { id: 36, day: 7, surah: "সূরা আল-হাশর • ৫৯:১০", arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا", pronunciation: "রব্বানাগফির লানা ওয়া লি-ইখওয়ানিনাল্লাযীনা সাবাকূনা বিল-ঈমানি ওয়া লা তাজ‘আল ফী ক্বুলূবিনা গিল্লাল লিল্লাযীনা আমানূ।", meaning: "হে আমাদের প্রতিপালক! আমাদেরকে এবং আমাদের যে ভাইয়েরা ঈমান নিয়ে আমাদের পূর্বে অতিক্রান্ত হয়েছেন তাদেরকে ক্ষমা করুন এবং মুমিনদের প্রতি আমাদের অন্তরে কোনো বিদ্বেষ রাখবেন না।" },
+      { id: 37, day: 7, surah: "সূরা আল-হাশর • ৫৯:১০", arabic: "رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ", pronunciation: "রব্বানা ইন্নাকা রাঊফুর রাহীম।", meaning: "হে আমাদের প্রতিপালক! নিশ্চয়ই আপনি অত্যন্ত স্নেহশীল, পরম দয়ালু।" },
+      { id: 38, day: 7, surah: "সূরা আল-মুমতাহিনা • ৬০:৪", arabic: "رَّبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيرُ", pronunciation: "রব্বানা ‘আলাইকা তাওয়াক্কালনা ওয়া ইলাইকা আনাবনা ওয়া ইলাইকাল মাসীর।", meaning: "হে আমাদের প্রতিপালক! আমরা আপনারই ওপর ভরসা করেছি, আপনারই দিকে প্রত্যাবর্তন করেছি এবং আপনারই কাছে আমাদের শেষ প্রত্যাবর্তন।" },
+      { id: 39, day: 7, surah: "সূরা আল-মুমতাহিনা • ৬০:৫", arabic: "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلَّذِينَ كَفَرُوا وَاغْفِرْ لَنَا رَبَّنَا ۖ إِنَّكَ أَنتَ الْعَزِيزُ الْحَكِيمُ", pronunciation: "রব্বানা লা তাজ‘আলনা ফিতনাতাল লিল্লাযীনা কাফারূ ওয়াগফির লানা রব্বানা, ইন্নাকা আন্তাল ‘আযীযুল হাকীম।", meaning: "হে আমাদের প্রতিপালক! আপনি আমাদেরকে কাফিরদের জন্য পরীক্ষার পাত্র বানাবেন না এবং আমাদের ক্ষমা করুন। হে আমাদের প্রতিপালক, নিশ্চয়ই আপনি পরাক্রমশালী, প্রজ্ঞাময়।" },
+      { id: 40, day: 7, surah: "সূরা আত-তাহরীম • ৬৬:৮", arabic: "رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", pronunciation: "রব্বানা আতমিম লানা নূরানা ওয়াগফির লানা, ইন্নাকা ‘আলা কুল্লি শাই-ইন ক্বাদীর।", meaning: "হে আমাদের প্রতিপালক! আমাদের জন্য আমাদের নূরকে পূর্ণ করে দিন এবং আমাদেরকে ক্ষমা করুন। নিশ্চয়ই আপনি সর্ববিষয়ে সর্বশক্তিমান।" }
+    ];
+
+    const STORAGE_KEY = "rabbana_weekly_v1";
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[d]);
+
+    let state = {
+      completedIds: [],
+      activeDay: 1, // 1..7 or 'all'
+      showPronunciation: true,
+      arabicScale: "md" // 'md' | 'lg'
+    };
+
+    let toastTimer = null;
+    let pendingConfirmAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.completedIds)) {
+            state.completedIds = parsed.completedIds.filter((id) => Number.isInteger(id) && id >= 1 && id <= 40);
+          }
+          if (parsed.activeDay === "all" || (Number.isInteger(parsed.activeDay) && parsed.activeDay >= 1 && parsed.activeDay <= 7)) {
+            state.activeDay = parsed.activeDay;
+          }
+          if (typeof parsed.showPronunciation === "boolean") {
+            state.showPronunciation = parsed.showPronunciation;
+          }
+          if (parsed.arabicScale === "md" || parsed.arabicScale === "lg") {
+            state.arabicScale = parsed.arabicScale;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function isCompleted(id) {
+      return state.completedIds.includes(id);
+    }
+
+    function getDayDuas(dayNum) {
+      return DUAS.filter((d) => d.day === dayNum);
+    }
+
+    function getDayStats(dayNum) {
+      const list = getDayDuas(dayNum);
+      const done = list.filter((d) => isCompleted(d.id)).length;
+      return { total: list.length, done, complete: done === list.length && list.length > 0 };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 70,
+          spread: 65,
+          origin: { y: 0.65 },
+          colors: ["#059669", "#d97706", "#fbbf24", "#10b981"]
+        });
+      }
+    }
+
+    function openInspirationModal(dayNum) {
+      const dayInfo = DAYS.find((d) => d.day === dayNum);
+      if (!dayInfo) return;
+
+      const totalDone = state.completedIds.length;
+      const isWeekComplete = totalDone === DUAS.length;
+
+      document.getElementById("modal-day-badge").textContent = `${dayInfo.name} (${dayInfo.weekday}) সম্পন্ন`;
+      document.getElementById("modal-title").textContent = isWeekComplete
+        ? "মাশাআল্লাহ! পুরো সপ্তাহের ৪০টি দোয়া সম্পন্ন!"
+        : `আলহামদুলিল্লাহ! ${dayInfo.name}-এর সব দোয়া সম্পন্ন`;
+      document.getElementById("modal-quote").textContent = dayInfo.quote;
+      document.getElementById("modal-quote-ref").textContent = dayInfo.quoteRef;
+
+      const nextBtn = document.getElementById("modal-next-day-btn");
+      if (dayNum < 7 && !isWeekComplete) {
+        nextBtn.classList.remove("hidden");
+        nextBtn.dataset.nextDay = String(dayNum + 1);
+        nextBtn.textContent = `${DAYS[dayNum].name}-এ যান`;
+      } else {
+        nextBtn.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("inspiration-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      fireConfetti();
+    }
+
+    function closeInspirationModal() {
+      const modal = document.getElementById("inspiration-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-desc").textContent = desc;
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function toggleDua(id) {
+      const dua = DUAS.find((d) => d.id === id);
+      if (!dua) return;
+
+      const wasDayComplete = getDayStats(dua.day).complete;
+      const idx = state.completedIds.indexOf(id);
+
+      if (idx === -1) {
+        state.completedIds.push(id);
+      } else {
+        state.completedIds.splice(idx, 1);
+      }
+
+      saveState();
+      render();
+
+      const stats = getDayStats(dua.day);
+      if (idx === -1) {
+        if (!wasDayComplete && stats.complete) {
+          openInspirationModal(dua.day);
+        } else {
+          const remaining = stats.total - stats.done;
+          showToast(remaining > 0 ? `টিক দেওয়া হয়েছে! আজকের আর ${toBn(remaining)}টি বাকি` : "দোয়াটি সম্পন্ন হিসেবে চিহ্নিত হয়েছে");
+        }
+      }
+    }
+
+    function renderHeaderStats() {
+      const totalDone = state.completedIds.length;
+      const percent = Math.round((totalDone / DUAS.length) * 100);
+      const completedDays = DAYS.filter((d) => getDayStats(d.day).complete).length;
+
+      document.getElementById("weekly-count").textContent = toBn(totalDone);
+      document.getElementById("weekly-percent").textContent = `${toBn(percent)}%`;
+      document.getElementById("weekly-progress-bar").style.width = `${percent}%`;
+      document.getElementById("days-completed-text").textContent = `${toBn(completedDays)} / ৭ দিন পূর্ণ`;
+
+      document.getElementById("pronunciation-state").textContent = state.showPronunciation ? "চালু" : "বন্ধ";
+      document.getElementById("font-size-state").textContent = state.arabicScale === "lg" ? "বড়" : "মাঝারি";
+
+      const resetDayBtn = document.getElementById("btn-reset-day");
+      if (state.activeDay === "all") {
+        resetDayBtn.classList.add("hidden");
+      } else {
+        resetDayBtn.classList.remove("hidden");
+      }
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById("day-tabs");
+      let html = "";
+
+      DAYS.forEach((d) => {
+        const stats = getDayStats(d.day);
+        const isActive = state.activeDay === d.day;
+        const baseClasses = "shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border";
+        const activeClasses = isActive
+          ? "bg-emerald-800 text-white border-emerald-800 shadow-sm"
+          : stats.complete
+            ? "bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100"
+            : "bg-white text-stone-700 border-stone-200 hover:bg-stone-50";
+
+        const badge = stats.complete
+          ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${isActive ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-600 text-white'} text-[10px]">✓</span>`
+          : `<span class="text-[11px] opacity-80">${toBn(stats.done)}/${toBn(stats.total)}</span>`;
+
+        html += `
+          <button type="button" data-day="${d.day}" class="day-tab-btn ${baseClasses} ${activeClasses}">
+            <span>${d.name}</span>
+            ${badge}
+          </button>
+        `;
+      });
+
+      const allActive = state.activeDay === "all";
+      html += `
+        <button type="button" data-day="all" class="day-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer border ${allActive ? 'bg-amber-600 text-white border-amber-600 shadow-sm' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-50'}">
+          <span>সব দিন (৪০)</span>
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderDaySection(dayInfo) {
+      const dayDuas = getDayDuas(dayInfo.day);
+      const stats = getDayStats(dayInfo.day);
+      const dayPct = Math.round((stats.done / stats.total) * 100);
+      const arabicSizeClass = state.arabicScale === "lg" ? "text-2xl sm:text-3xl leading-[2.3]" : "text-xl sm:text-2xl leading-[2.15]";
+
+      let cardsHtml = "";
+      dayDuas.forEach((dua) => {
+        const done = isCompleted(dua.id);
+        const cardClass = done
+          ? "bg-emerald-50/60 border-emerald-300/80 shadow-none"
+          : "bg-white border-stone-200/90 shadow-sm hover:shadow-md hover:border-emerald-300";
+
+        const struckTextClass = done ? "dua-struck text-stone-400" : "text-stone-700";
+        const struckArabicClass = done ? "dua-struck-arabic text-emerald-900/45" : "text-emerald-950";
+        const struckPronClass = done ? "dua-struck text-stone-400" : "text-amber-900/85";
+
+        cardsHtml += `
+          <div class="card-transition rounded-2xl border p-4 sm:p-5 ${cardClass}">
+            <div class="flex items-start gap-3.5 sm:gap-5">
+              <!-- Tick / Checkbox Button beside the Dua -->
+              <button
+                type="button"
+                data-dua-id="${dua.id}"
+                aria-label="দোয়া ${toBn(dua.id)} সম্পন্ন হিসেবে টিক দিন"
+                aria-pressed="${done}"
+                class="dua-tick-btn mt-1 shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 flex items-center justify-center transition-all cursor-pointer ${
+                  done
+                    ? "bg-emerald-600 border-emerald-600 text-white shadow-sm scale-95"
+                    : "bg-stone-50 border-stone-300 text-transparent hover:border-emerald-500 hover:bg-emerald-50"
+                }"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+
+              <!-- Dua Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${
+                    done ? "bg-emerald-100 text-emerald-700 line-through" : "bg-amber-50 text-amber-800 border border-amber-200/70"
+                  }">
+                    <span>দোয়া #${toBn(dua.id)}</span>
+                    <span>•</span>
+                    <span>${dua.surah}</span>
+                  </span>
+                  ${done ? `<span class="text-xs font-semibold text-emerald-700 inline-flex items-center gap-1"><i data-lucide="check-check" class="w-3.5 h-3.5"></i> সম্পন্ন</span>` : ""}
+                </div>
+
+                <!-- Arabic Ayah -->
+                <p class="font-arabic ${arabicSizeClass} text-right mb-3 select-text ${struckArabicClass}">
+                  ${dua.arabic}
+                </p>
+
+                <!-- Bengali Pronunciation -->
+                ${state.showPronunciation ? `
+                  <p class="text-xs sm:text-sm mb-2 leading-relaxed ${struckPronClass}">
+                    <span class="font-semibold">উচ্চারণ:</span> ${dua.pronunciation}
+                  </p>
+                ` : ""}
+
+                <!-- Bengali Meaning -->
+                <p class="text-sm sm:text-[15px] leading-relaxed ${struckTextClass}">
+                  <span class="font-semibold">অর্থ:</span> ${dua.meaning}
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      const inspirationBanner = stats.complete
+        ? `
+          <div class="mt-5 rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-5 sm:p-6 shadow-md border border-amber-400/30 animate-pop">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">${dayInfo.name} (${dayInfo.weekday}) — আজকের অনুপ্রেরণামূলক বার্তা</p>
+                <p class="text-sm sm:text-base leading-relaxed text-emerald-50 font-medium">${dayInfo.quote}</p>
+                <p class="text-xs text-amber-200/85 mt-2">${dayInfo.quoteRef}</p>
+              </div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="mt-4 rounded-xl bg-stone-100/90 border border-dashed border-stone-300 px-4 py-3 flex items-center justify-between text-xs sm:text-sm text-stone-600">
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="lock" class="w-4 h-4 text-amber-600"></i>
+              <span>${dayInfo.name}-এর সবগুলো দোয়ায় টিক দিলে আজকের বিশেষ অনুপ্রেরণামূলক বার্তাটি আনলক হবে।</span>
+            </span>
+            <span class="font-semibold text-emerald-800 shrink-0 ml-2">${toBn(stats.done)} / ${toBn(stats.total)}</span>
+          </div>
+        `;
+
+      return `
+        <section class="space-y-4">
+          <!-- Day Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-800 text-white text-xs font-bold">${dayInfo.name}</span>
+                <span class="text-sm font-semibold text-stone-600">${dayInfo.weekday}</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900 mt-1">${dayInfo.theme}</h2>
+            </div>
+            <div class="sm:text-right min-w-[160px]">
+              <div class="flex sm:justify-end items-center gap-2 text-xs font-semibold text-stone-600 mb-1.5">
+                <span>${stats.complete ? "সম্পন্ন হয়েছে" : "দৈনিক অগ্রগতি"}</span>
+                <span class="text-emerald-800">${toBn(stats.done)} / ${toBn(stats.total)} (${toBn(dayPct)}%)</span>
+              </div>
+              <div class="w-full sm:w-44 h-2 bg-stone-200 rounded-full overflow-hidden ml-auto">
+                <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${dayPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dua Cards -->
+          <div class="space-y-3.5">
+            ${cardsHtml}
+          </div>
+
+          <!-- Daily Inspiration Card (Unlocked when day is complete) -->
+          ${inspirationBanner}
+        </section>
+      `;
+    }
+
+    function renderContent() {
+      const contentArea = document.getElementById("content-area");
+      if (state.activeDay === "all") {
+        contentArea.innerHTML = DAYS.map((d) => renderDaySection(d)).join("");
+      } else {
+        const dayInfo = DAYS.find((d) => d.day === state.activeDay) || DAYS[0];
+        contentArea.innerHTML = renderDaySection(dayInfo);
+      }
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+    }
+
+    function render() {
+      renderHeaderStats();
+      renderDayTabs();
+      renderContent();
+    }
+
+    // Event Listeners
+    document.getElementById("day-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".day-tab-btn");
+      if (!btn) return;
+      const val = btn.dataset.day;
+      state.activeDay = val === "all" ? "all" : parseInt(val, 10);
+      saveState();
+      render();
+    });
+
+    document.getElementById("content-area").addEventListener("click", (e) => {
+      const btn = e.target.closest(".dua-tick-btn");
+      if (!btn) return;
+      const id = parseInt(btn.dataset.duaId, 10);
+      toggleDua(id);
+    });
+
+    document.getElementById("toggle-pronunciation").addEventListener("click", () => {
+      state.showPronunciation = !state.showPronunciation;
+      saveState();
+      render();
+    });
+
+    document.getElementById("toggle-font-size").addEventListener("click", () => {
+      state.arabicScale = state.arabicScale === "md" ? "lg" : "md";
+      saveState();
+      render();
+    });
+
+    document.getElementById("btn-reset-day").addEventListener("click", () => {
+      if (state.activeDay === "all") return;
+      const dayInfo = DAYS.find((d) => d.day === state.activeDay);
+      openConfirmModal(
+        `${dayInfo.name} রিসেট করবেন?`,
+        `${dayInfo.name} (${dayInfo.weekday})-এর সকল টিক চিহ্ন মুছে ফেলা হবে।`,
+        () => {
+          const dayIds = new Set(getDayDuas(state.activeDay).map((d) => d.id));
+          state.completedIds = state.completedIds.filter((id) => !dayIds.has(id));
+          saveState();
+          render();
+          showToast(`${dayInfo.name} রিসেট করা হয়েছে`);
+        }
+      );
+    });
+
+    document.getElementById("btn-reset-week").addEventListener("click", () => {
+      openConfirmModal(
+        "পুরো সপ্তাহ রিসেট করবেন?",
+        "৪০টি রব্বানা দোয়ার সকল টিক চিহ্ন মুছে নতুন করে শুরু হবে।",
+        () => {
+          state.completedIds = [];
+          saveState();
+          render();
+          showToast("সাপ্তাহিক তালিকা রিসেট করা হয়েছে");
+        }
+      );
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", closeInspirationModal);
+    document.getElementById("modal-next-day-btn").addEventListener("click", (e) => {
+      const nextDay = parseInt(e.currentTarget.dataset.nextDay, 10);
+      if (nextDay >= 1 && nextDay <= 7) {
+        state.activeDay = nextDay;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      closeInspirationModal();
+    });
+
+    document.getElementById("inspiration-modal").addEventListener("click", (e) => {
+      if (e.target.id === "inspiration-modal") closeInspirationModal();
+    });
+
+    document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      if (typeof pendingConfirmAction === "function") {
+        pendingConfirmAction();
+      }
+      closeConfirmModal();
+    });
+    document.getElementById("confirm-modal").addEventListener("click", (e) => {
+      if (e.target.id === "confirm-modal") closeConfirmModal();
+    });
+
+    // Init
+    loadState();
+    render();
+  </script>
+  <script>
+    // Install prompt for supported Android browsers
+    let deferredInstallPrompt = null;
+    const installButton = document.getElementById('install-app-btn');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+      installButton.style.display = 'inline-flex';
+    });
+    installButton.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+      installButton.style.display = 'none';
+    });
+    window.addEventListener('appinstalled', () => {
+      installButton.hidden = true;
+      installButton.style.display = 'none';
+    });
+    // Service workers require HTTPS (GitHub Pages provides HTTPS).
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((error) => {
+          console.warn('Service worker registration failed:', error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
